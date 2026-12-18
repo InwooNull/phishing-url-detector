@@ -60,8 +60,22 @@ async function analyzeTab(tabId, url) {
 }
 
 // 주소가 바뀔 때마다 분석 (페이지 내용은 안 보고 URL 만 본다)
+// 페이지가 아직 로딩 중이면 tab.url 이 비어 있고 tab.pendingUrl 에 이동할 주소가 들어 있다.
+// 경고는 페이지가 뜨기 전에 나와야 하므로 pendingUrl 로 먼저 분석한다 (실제 Chrome 테스트에서 발견).
 chrome.tabs.onUpdated.addListener((tabId, changeInfo, tab) => {
-  if (changeInfo.url || changeInfo.status === "loading") analyzeTab(tabId, changeInfo.url || tab.url);
+  if (changeInfo.url || changeInfo.status === "loading") analyzeTab(tabId, changeInfo.url || tab.pendingUrl || tab.url);
+});
+
+// 접속 요청을 보내기 직전에 오는 이벤트. 서버가 응답하기 전에 판단할 수 있다.
+// (이미 열린 탭에서 이동할 때는 서버가 응답해야 tabs.onUpdated 가 와서, 이걸 추가함)
+chrome.webNavigation.onBeforeNavigate.addListener((details) => {
+  if (details.frameId === 0) analyzeTab(details.tabId, details.url); // 0 = 페이지 본문(iframe 제외)
+});
+
+// 링크를 새 탭으로 열면 페이지가 응답하기 전까지는 onUpdated 가 오지 않고 onCreated 만 온다
+chrome.tabs.onCreated.addListener((tab) => {
+  const url = tab.pendingUrl || tab.url;
+  if (url) analyzeTab(tab.id, url);
 });
 
 chrome.tabs.onRemoved.addListener((tabId) => chrome.storage.session.remove(`tab:${tabId}`));

@@ -44,6 +44,22 @@ phishing-url-detector/
 2. 오른쪽 위 **개발자 모드**를 켠다.
 3. **압축해제된 확장 프로그램을 로드합니다** → `extension/` 폴더 선택.
 
+권한은 `tabs`(탭 주소 읽기), `webNavigation`(페이지 접속 직전에 주소 받기), `storage`(결과·신뢰 목록 저장)만 씁니다.
+페이지 내용을 읽는 사이트 접근 권한은 요청하지 않습니다.
+
+| 위험 (브랜드 사칭) | 안전 |
+|---|---|
+| ![위험](docs/screenshots/popup_danger.png) | ![안전](docs/screenshots/popup_safe.png) |
+
+### 실제 Chrome 자동 테스트
+
+평소 프로필과 분리된 테스트용 프로필로 Chrome 을 띄워 확장 프로그램을 설치하고, 배지·팝업·서비스 워커 재시작 동작을 확인합니다.
+피싱처럼 보이는 테스트 주소는 접속되지 않는 주소(`.invalid`, `192.0.2.x`)만 씁니다.
+
+```bash
+node extension/tests/chrome_e2e.mjs "C:/Program Files/Google/Chrome/Application/chrome.exe" <extension 폴더 절대경로> <임시 프로필 폴더> <결과 폴더>
+```
+
 ## 데이터 준비와 학습
 
 데이터는 용량·재배포 조건 때문에 레포에 넣지 않았습니다. 아래 파일을 `data/raw/` 에 받습니다.

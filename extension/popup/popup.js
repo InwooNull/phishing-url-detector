@@ -48,6 +48,7 @@ function render(r, tab) {
 
 (async () => {
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+  if (tab && !tab.url && tab.pendingUrl) tab.url = tab.pendingUrl; // 아직 로딩 중인 페이지
   if (!tab || !tab.url) return render(null, tab);
   const result = await chrome.runtime.sendMessage({ type: "getResult", tabId: tab.id, url: tab.url });
   render(result, tab);

@@ -1,0 +1,16 @@
+[
+  {
+    "tabId": 175197367,
+    "url": "https://login-verify.kbstar-secure.invalid/account/update",
+    "badge": "위험",
+    "level": "danger",
+    "status": "ok",
+    "prob": 0.9955873302223278,
+    "source": "model",
+    "reasons": [
+      "login·verify 같은 의심 키워드 5개",
+      "'kbstar' 이름이 있지만 공식 도메인 아님",
+      "서브도메인이 붙은 주소 (1단계)"
+    ]
+  }
+]

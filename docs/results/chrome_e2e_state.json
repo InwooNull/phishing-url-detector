@@ -1,0 +1,106 @@
+[
+  {
+    "tabId": 175197359,
+    "url": "about:blank",
+    "pendingUrl": "http://192.0.2.2/signin/verify-account",
+    "badge": "위험",
+    "level": "danger",
+    "status": "ok",
+    "prob": 0.9910111967801323,
+    "source": "model",
+    "reasons": [
+      "login·verify 같은 의심 키워드 3개",
+      "도메인 대신 IP 주소 사용",
+      "도메인에 숫자가 섞여 있음 (6개)"
+    ]
+  },
+  {
+    "tabId": 175197360,
+    "url": "",
+    "pendingUrl": "http://192.0.2.1:8080/admin/login.php",
+    "badge": "위험",
+    "level": "danger",
+    "status": "ok",
+    "prob": 0.9982690108409763,
+    "source": "model",
+    "reasons": [
+      "도메인 대신 IP 주소 사용",
+      "도메인에 숫자가 섞여 있음 (6개)",
+      "포트 번호를 직접 지정함"
+    ]
+  },
+  {
+    "tabId": 175197361,
+    "url": "https://paypal.com.secure-login.invalid/webscr?cmd=_login",
+    "badge": "위험",
+    "level": "danger",
+    "status": "ok",
+    "prob": 0.9877350129766238,
+    "source": "model",
+    "reasons": [
+      "login·verify 같은 의심 키워드 4개",
+      "'paypal' 이름이 있지만 공식 도메인 아님",
+      "서브도메인이 붙은 주소 (2단계)"
+    ]
+  },
+  {
+    "tabId": 175197362,
+    "url": "https://www.paypa1-secure.invalid/login/verify",
+    "badge": "위험",
+    "level": "danger",
+    "status": "ok",
+    "prob": 0.9979362752622462,
+    "source": "model",
+    "reasons": [
+      "'paypal'와 철자가 비슷한 도메인 (타이포스쿼팅 의심)",
+      "login·verify 같은 의심 키워드 3개",
+      "경로(/ 뒤 부분)가 김 (13자)"
+    ]
+  },
+  {
+    "tabId": 175197363,
+    "url": "https://www.google.com/",
+    "badge": "OK",
+    "level": "safe",
+    "status": "ok",
+    "prob": 0.018479324006319048,
+    "source": "model",
+    "reasons": [
+      "도메인 이름이 짧음 (14자)",
+      "서브도메인 없이 단순한 주소",
+      "URL 길이가 평범함 (23자)"
+    ]
+  },
+  {
+    "tabId": 175197364,
+    "url": "https://github.com/torvalds/linux",
+    "badge": "OK",
+    "level": "safe",
+    "status": "ok",
+    "prob": 0,
+    "source": "trusted_list",
+    "reasons": [
+      "Tranco 상위 인기 도메인 (github.com)"
+    ]
+  },
+  {
+    "tabId": 175197365,
+    "url": "https://ssu.ac.kr/",
+    "badge": "OK",
+    "level": "safe",
+    "status": "ok",
+    "prob": 0.012732108348441488,
+    "source": "model",
+    "reasons": [
+      "도메인 이름이 짧음 (13자)",
+      "경로가 짧음 (1자)",
+      "서브도메인 없이 단순한 주소"
+    ]
+  },
+  {
+    "tabId": 175197366,
+    "url": "chrome://version/",
+    "badge": "",
+    "status": "skipped"
+  }
+]
