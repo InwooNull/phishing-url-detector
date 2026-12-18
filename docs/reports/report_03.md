@@ -67,10 +67,11 @@
      - 판단 순서: 사용자 신뢰 목록 → 신뢰 도메인 목록 → 모델
      - 효과(XGBoost): 경로 있는 정상 URL 오탐률 27.5% → 23.0%, 전체 오탐률 7.1% → 5.7%. 대신 test 피싱 중 1,602개가 신뢰 도메인 위에 있어서 재현율이 0.919 → 0.874로 내려감
 - **산출물 링크:**
-  - GitHub: (레포 링크)
-  - 학습·비교: `ml/train.py` / 모델 내보내기: `ml/export_model.py` / 확장 프로그램 모델 계산: `extension/model.js`, `extension/analyzer.js`
-  - 일치 테스트: `ml/tests/test_parity.py`, `extension/tests/dump.mjs`
-  - 평가 결과: `docs/results/model_results_v1.json`(1차), `docs/results/model_results.json`(2차)
+  - GitHub 레포: https://github.com/InwooNull/phishing-url-detector
+  - 커밋: [49bc064 모델 학습·비교와 JSON 내보내기](https://github.com/InwooNull/phishing-url-detector/commit/49bc064), [a333a25 확장 프로그램: 분석, 배지, 팝업, 판단 근거](https://github.com/InwooNull/phishing-url-detector/commit/a333a25)
+  - 학습·비교: [ml/train.py](https://github.com/InwooNull/phishing-url-detector/blob/main/ml/train.py) / 모델 내보내기: [ml/export_model.py](https://github.com/InwooNull/phishing-url-detector/blob/main/ml/export_model.py) / 확장 프로그램 모델 계산: [extension/model.js](https://github.com/InwooNull/phishing-url-detector/blob/main/extension/model.js), [extension/analyzer.js](https://github.com/InwooNull/phishing-url-detector/blob/main/extension/analyzer.js)
+  - 일치 테스트: [ml/tests/test_parity.py](https://github.com/InwooNull/phishing-url-detector/blob/main/ml/tests/test_parity.py), [extension/tests/dump.mjs](https://github.com/InwooNull/phishing-url-detector/blob/main/extension/tests/dump.mjs)
+  - 평가 결과: [model_results_v1.json](https://github.com/InwooNull/phishing-url-detector/blob/main/docs/results/model_results_v1.json)(1차), [model_results.json](https://github.com/InwooNull/phishing-url-detector/blob/main/docs/results/model_results.json)(2차)
   - 팝업 미리보기(개발용): `extension/tests/preview.html?url=<URL>`
 - **검증/확인 내용:**
   - `pytest` 10개 전부 통과 (특징 단위 테스트 8개 + Python↔JS 특징 일치 + 모델 출력 일치)

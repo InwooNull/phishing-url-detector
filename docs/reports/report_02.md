@@ -48,9 +48,10 @@
      - 2점 이상이면 '주의', 4점 이상이면 '위험'
      - 규칙 파일은 Python(평가용)과 확장 프로그램(실행용)이 같이 사용
 - **산출물 링크:**
-  - GitHub: (레포 링크)
-  - 확장 프로그램: `extension/` / 특징 추출: `ml/url_features.py` / 데이터 정리: `ml/prepare_data.py` / 규칙: `extension/data/rules.json`
-  - 데이터 통계: `docs/results/data_stats_v1.json`
+  - GitHub 레포: https://github.com/InwooNull/phishing-url-detector
+  - 커밋: [bf4e619 데이터 정리, URL 특징 추출, 규칙 기반 baseline](https://github.com/InwooNull/phishing-url-detector/commit/bf4e619)
+  - 확장 프로그램: [extension/](https://github.com/InwooNull/phishing-url-detector/tree/main/extension) / 특징 추출: [ml/url_features.py](https://github.com/InwooNull/phishing-url-detector/blob/main/ml/url_features.py) / 데이터 정리: [ml/prepare_data.py](https://github.com/InwooNull/phishing-url-detector/blob/main/ml/prepare_data.py) / 규칙: [extension/data/rules.json](https://github.com/InwooNull/phishing-url-detector/blob/main/extension/data/rules.json)
+  - 데이터 통계: [docs/results/data_stats_v1.json](https://github.com/InwooNull/phishing-url-detector/blob/main/docs/results/data_stats_v1.json)
 - **검증/확인 내용:**
   - 특징 추출 단위 테스트 8개 통과 (`ml/tests/test_features.py`: 정규화, 등록 도메인 계산, IP·포트, www 처리, 타이포스쿼팅, 브랜드 사칭, `purchase` 안의 `chase`를 브랜드로 오인하지 않는지 등)
   - 규칙 baseline 성능 (test 55,407개 / OpenPhish 300개)
