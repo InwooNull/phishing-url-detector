@@ -1,0 +1,48 @@
+{
+  "raw_rows": {
+    "hf": 11430,
+    "kmack": 100000,
+    "phiusiil": 235795,
+    "tranco": 30000
+  },
+  "dropped_unparseable": 163,
+  "label_conflict_urls": 1007,
+  "dropped_duplicates": 3300,
+  "openphish_hosts_seen_in_train": 2,
+  "final_rows": 371742,
+  "final_by_source_label": {
+    "hf/legit": 5591,
+    "hf/phish": 5658,
+    "kmack/legit": 48397,
+    "kmack/phish": 47406,
+    "phiusiil/legit": 134849,
+    "phiusiil/phish": 99846,
+    "tranco/legit": 29995
+  },
+  "final_label_counts": {
+    "legit": 218832,
+    "phish": 152910
+  },
+  "split_counts": {
+    "test": {
+      "legit": 43267,
+      "phish": 30017
+    },
+    "train": {
+      "legit": 175565,
+      "phish": 122893
+    }
+  },
+  "openphish_rows": 300,
+  "legit_with_path_ratio": {
+    "hf": 0.627,
+    "kmack": 0.676,
+    "phiusiil": 0.0,
+    "tranco": 0.0
+  },
+  "phish_with_path_ratio": {
+    "hf": 0.806,
+    "kmack": 0.635,
+    "phiusiil": 0.272
+  }
+}
