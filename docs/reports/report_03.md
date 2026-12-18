@@ -75,7 +75,7 @@
      - 이 테스트에서 문제 2개를 찾아 고침 (아래 이슈 6)
 - **산출물 링크:**
   - GitHub 레포: https://github.com/InwooNull/phishing-url-detector
-  - 커밋: [49bc064 모델 학습·비교와 JSON 내보내기](https://github.com/InwooNull/phishing-url-detector/commit/49bc064), [a333a25 확장 프로그램: 분석, 배지, 팝업, 판단 근거](https://github.com/InwooNull/phishing-url-detector/commit/a333a25)
+  - 커밋: [49bc064 모델 학습·비교와 JSON 내보내기](https://github.com/InwooNull/phishing-url-detector/commit/49bc064), [a333a25 확장 프로그램: 분석, 배지, 팝업, 판단 근거](https://github.com/InwooNull/phishing-url-detector/commit/a333a25), [ba657a1 실제 Chrome 설치 테스트, 로딩 중인 페이지 분석](https://github.com/InwooNull/phishing-url-detector/commit/ba657a1)
   - 학습·비교: [ml/train.py](https://github.com/InwooNull/phishing-url-detector/blob/main/ml/train.py) / 모델 내보내기: [ml/export_model.py](https://github.com/InwooNull/phishing-url-detector/blob/main/ml/export_model.py) / 확장 프로그램 모델 계산: [extension/model.js](https://github.com/InwooNull/phishing-url-detector/blob/main/extension/model.js), [extension/analyzer.js](https://github.com/InwooNull/phishing-url-detector/blob/main/extension/analyzer.js)
   - 일치 테스트: [ml/tests/test_parity.py](https://github.com/InwooNull/phishing-url-detector/blob/main/ml/tests/test_parity.py), [extension/tests/dump.mjs](https://github.com/InwooNull/phishing-url-detector/blob/main/extension/tests/dump.mjs)
   - 평가 결과: [model_results_v1.json](https://github.com/InwooNull/phishing-url-detector/blob/main/docs/results/model_results_v1.json)(1차), [model_results.json](https://github.com/InwooNull/phishing-url-detector/blob/main/docs/results/model_results.json)(2차)
@@ -109,8 +109,8 @@
     | `chrome://version/` | 없음 | 분석 안 함 | - | - |
     | 서비스 워커 강제 종료 후 `https://login-verify.kbstar-secure.invalid/account/update` | 위험 | 위험 | 99.6% | 모델 |
 
-  - 팝업 화면 캡처: [위험(브랜드 사칭)](../screenshots/popup_danger.png), [위험(타이포스쿼팅)](../screenshots/popup_typo.png), [위험(IP, 로딩 중)](../screenshots/popup_ip_loading.png), [안전](../screenshots/popup_safe.png), [신뢰 도메인](../screenshots/popup_trusted.png)
-  - 테스트 결과 원본: `docs/results/chrome_e2e_state.json`, `docs/results/chrome_e2e_after_sw_restart.json`
+  - 팝업 화면 캡처: [위험(브랜드 사칭)](https://github.com/InwooNull/phishing-url-detector/blob/main/docs/screenshots/popup_danger.png), [위험(타이포스쿼팅)](https://github.com/InwooNull/phishing-url-detector/blob/main/docs/screenshots/popup_typo.png), [위험(IP, 로딩 중)](https://github.com/InwooNull/phishing-url-detector/blob/main/docs/screenshots/popup_ip_loading.png), [안전](https://github.com/InwooNull/phishing-url-detector/blob/main/docs/screenshots/popup_safe.png), [신뢰 도메인](https://github.com/InwooNull/phishing-url-detector/blob/main/docs/screenshots/popup_trusted.png)
+  - 테스트 결과 원본: [chrome_e2e_state.json](https://github.com/InwooNull/phishing-url-detector/blob/main/docs/results/chrome_e2e_state.json), [chrome_e2e_after_sw_restart.json](https://github.com/InwooNull/phishing-url-detector/blob/main/docs/results/chrome_e2e_after_sw_restart.json)
 
 ## 이슈 및 해결 방안
 
