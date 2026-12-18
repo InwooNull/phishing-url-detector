@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>팝업 미리보기 (개발용)</title>
+  <link rel="stylesheet" href="../popup/popup.css">
+  <style>
+    html { background: #f1f3f4; }
+    body { margin: 16px auto; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.25); }
+  </style>
+</head>
+<body>
+<script type="module">
+// 개발용: 크롬에 설치하지 않고 일반 브라우저에서 팝업 화면을 확인한다.
+// chrome.* API 를 가짜로 만들어 두고 실제 popup.js 를 그대로 불러온다.
+// 사용법: preview.html?url=<분석할 URL>  (URL 문자열만 분석하고 해당 사이트에 접속하지 않음)
+import { createAnalyzer } from "../analyzer.js";
+
+const get = (p) => fetch(p).then((r) => r.json());
+const [lists, rules, modelJson, trusted, popupHtml] = await Promise.all([
+  get("../data/lists.json"), get("../data/rules.json"), get("../model/model.json"),
+  get("../data/trusted_domains.json"), fetch("../popup/popup.html").then((r) => r.text()),
+]);
+const analyzer = createAnalyzer({ lists, rules, modelJson, trustedDomains: trusted });
+const url = new URLSearchParams(location.search).get("url") || "https://www.google.com/";
+let whitelist = [];
+
+globalThis.chrome = {
+  tabs: { query: async () => [{ id: 1, url }] },
+  runtime: {
+    sendMessage: async (msg) => {
+      if (msg.type === "setTrusted") {
+        whitelist = msg.trusted ? [...whitelist, msg.domain] : whitelist.filter((d) => d !== msg.domain);
+      }
+      return analyzer.analyze(msg.url, whitelist);
+    },
+  },
+};
+window.__result = analyzer.analyze(url, whitelist);
+
+const doc = new DOMParser().parseFromString(popupHtml, "text/html");
+doc.querySelectorAll("script").forEach((s) => s.remove());
+document.body.innerHTML = doc.body.innerHTML;
+await import("../popup/popup.js");
+</script>
+</body>
+</html>

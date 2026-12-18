@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>피싱 URL 탐지기</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <h1>피싱 URL 탐지기</h1>
+  </header>
+
+  <main id="result" data-level="loading">
+    <div class="verdict">
+      <span id="level-label">분석 중…</span>
+      <span id="prob"></span>
+    </div>
+    <div class="meter"><div id="meter-fill"></div></div>
+    <p id="host" class="host"></p>
+
+    <section id="reasons-section" hidden>
+      <h2 id="reasons-title">판단 근거</h2>
+      <ol id="reasons"></ol>
+    </section>
+
+    <p id="message" class="message" hidden></p>
+
+    <div class="actions">
+      <button id="trust-btn" type="button" hidden>이 사이트 신뢰하기</button>
+    </div>
+  </main>
+
+  <footer>
+    <span id="source"></span>
+    <span>URL 문자열만 분석 · 외부 전송 없음</span>
+  </footer>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
