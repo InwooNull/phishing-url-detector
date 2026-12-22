@@ -1,0 +1,210 @@
+{
+  "n_train": {
+    "before": 298458,
+    "after": 281258,
+    "refit_all": 345456
+  },
+  "n_eval": {
+    "test": 73284,
+    "real_final": 961,
+    "op1218": 300,
+    "op1221": 300
+  },
+  "n_test_path_legit": 6810,
+  "n_real_final_kr": 299,
+  "models": {
+    "before": {
+      "roc_auc": 0.9774,
+      "warn": {
+        "precision": 0.9004,
+        "recall": 0.9182,
+        "f1": 0.9092,
+        "fpr": 0.0705,
+        "path_legit_fpr": 0.2759,
+        "real_fpr": 0.5213,
+        "real_kr_fpr": 0.7425,
+        "op1218_recall": 0.9233,
+        "op1221_recall": 0.9567
+      },
+      "warn_trusted": {
+        "precision": 0.9148,
+        "recall": 0.8731,
+        "f1": 0.8935,
+        "fpr": 0.0564,
+        "path_legit_fpr": 0.2291,
+        "real_fpr": 0.5213,
+        "real_kr_fpr": 0.7425,
+        "op1218_recall": 0.9233,
+        "op1221_recall": 0.9433
+      },
+      "danger": {
+        "precision": 0.9636,
+        "recall": 0.7335,
+        "f1": 0.8329,
+        "fpr": 0.0192,
+        "path_legit_fpr": 0.0684,
+        "real_fpr": 0.2008,
+        "real_kr_fpr": 0.3244,
+        "op1218_recall": 0.8333,
+        "op1221_recall": 0.85
+      },
+      "danger_trusted": {
+        "precision": 0.9665,
+        "recall": 0.7028,
+        "f1": 0.8138,
+        "fpr": 0.0169,
+        "path_legit_fpr": 0.063,
+        "real_fpr": 0.2008,
+        "real_kr_fpr": 0.3244,
+        "op1218_recall": 0.8333,
+        "op1221_recall": 0.8367
+      }
+    },
+    "after": {
+      "roc_auc": 0.9736,
+      "warn": {
+        "precision": 0.9303,
+        "recall": 0.8324,
+        "f1": 0.8787,
+        "fpr": 0.0432,
+        "path_legit_fpr": 0.1021,
+        "real_fpr": 0.0978,
+        "real_kr_fpr": 0.087,
+        "op1218_recall": 0.8567,
+        "op1221_recall": 0.87
+      },
+      "warn_trusted": {
+        "precision": 0.9419,
+        "recall": 0.793,
+        "f1": 0.8611,
+        "fpr": 0.0339,
+        "path_legit_fpr": 0.0868,
+        "real_fpr": 0.0978,
+        "real_kr_fpr": 0.087,
+        "op1218_recall": 0.8567,
+        "op1221_recall": 0.8567
+      },
+      "danger": {
+        "precision": 0.9742,
+        "recall": 0.6235,
+        "f1": 0.7604,
+        "fpr": 0.0115,
+        "path_legit_fpr": 0.0225,
+        "real_fpr": 0.0229,
+        "real_kr_fpr": 0.0268,
+        "op1218_recall": 0.81,
+        "op1221_recall": 0.8267
+      },
+      "danger_trusted": {
+        "precision": 0.9762,
+        "recall": 0.5974,
+        "f1": 0.7412,
+        "fpr": 0.0101,
+        "path_legit_fpr": 0.0219,
+        "real_fpr": 0.0229,
+        "real_kr_fpr": 0.0268,
+        "op1218_recall": 0.81,
+        "op1221_recall": 0.8167
+      }
+    },
+    "refit_all": {
+      "roc_auc": 0.9755,
+      "warn": {
+        "precision": 0.9266,
+        "recall": 0.8532,
+        "f1": 0.8884,
+        "fpr": 0.0469,
+        "path_legit_fpr": 0.1282,
+        "real_fpr": 0.1301,
+        "real_kr_fpr": 0.1338,
+        "op1218_recall": 0.8667,
+        "op1221_recall": 0.8767
+      },
+      "warn_trusted": {
+        "precision": 0.9368,
+        "recall": 0.814,
+        "f1": 0.8711,
+        "fpr": 0.0381,
+        "path_legit_fpr": 0.114,
+        "real_fpr": 0.1301,
+        "real_kr_fpr": 0.1338,
+        "op1218_recall": 0.8667,
+        "op1221_recall": 0.8633
+      },
+      "danger": {
+        "precision": 0.9766,
+        "recall": 0.6383,
+        "f1": 0.772,
+        "fpr": 0.0106,
+        "path_legit_fpr": 0.0176,
+        "real_fpr": 0.0208,
+        "real_kr_fpr": 0.0268,
+        "op1218_recall": 0.82,
+        "op1221_recall": 0.82
+      },
+      "danger_trusted": {
+        "precision": 0.979,
+        "recall": 0.612,
+        "f1": 0.7531,
+        "fpr": 0.0091,
+        "path_legit_fpr": 0.0169,
+        "real_fpr": 0.0208,
+        "real_kr_fpr": 0.0268,
+        "op1218_recall": 0.82,
+        "op1221_recall": 0.81
+      }
+    }
+  },
+  "error_analysis": {
+    "test_missed": 5030,
+    "test_missed_no_path": 1529,
+    "recall_phish_no_path": 0.9164,
+    "recall_phish_with_path": 0.7016,
+    "recall_by_source": {
+      "phiusiil": 0.9015,
+      "hf": 0.7643,
+      "kmack": 0.7003
+    },
+    "recall_by_source_before": {
+      "phiusiil": 0.9426,
+      "hf": 0.9311,
+      "kmack": 0.867
+    },
+    "openphish_missed": 82,
+    "openphish_missed_no_path": 28,
+    "openphish_missed_free_hosting": 4,
+    "real_fpr_by_path_length": {
+      "2-10": {
+        "n": 66,
+        "before": 0.879,
+        "after": 0.394,
+        "refit_all": 0.5
+      },
+      "10-20": {
+        "n": 217,
+        "before": 0.7,
+        "after": 0.143,
+        "refit_all": 0.184
+      },
+      "20-40": {
+        "n": 319,
+        "before": 0.524,
+        "after": 0.047,
+        "refit_all": 0.075
+      },
+      "40-80": {
+        "n": 268,
+        "before": 0.381,
+        "after": 0.067,
+        "refit_all": 0.09
+      },
+      "80-": {
+        "n": 91,
+        "before": 0.242,
+        "after": 0.044,
+        "refit_all": 0.044
+      }
+    }
+  },
+  "model_json_kb": 727.7
+}

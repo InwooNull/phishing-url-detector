@@ -1,0 +1,732 @@
+{
+  "meta": {
+    "n_real_train": 16998,
+    "n_real_train_sites": 821,
+    "n_real_train_kr": 3319,
+    "n_eval": {
+      "val": 62660,
+      "test": 73284,
+      "op1218": 300,
+      "op1221": 300,
+      "real_dev": 982,
+      "real_final": 961
+    },
+    "real_final_sites": 214,
+    "real_final_kr": 299,
+    "passed": [
+      "kmack30k_real_w1",
+      "kmack30k_real_w3",
+      "kmack100k_real_w1",
+      "kmack100k_real_w3"
+    ],
+    "selected": "kmack30k_real_w1"
+  },
+  "runs": {
+    "base": {
+      "n_fit": 235798,
+      "extra_kmack": 0,
+      "real_weight": 0,
+      "params": {},
+      "val": {
+        "all": {
+          "precision": 0.8858,
+          "recall": 0.9192,
+          "f1": 0.9022,
+          "fpr": 0.0857,
+          "path_legit_fpr": 0.3108
+        },
+        "all_trusted": {
+          "precision": 0.9218,
+          "recall": 0.8844,
+          "f1": 0.9027,
+          "fpr": 0.0543,
+          "path_legit_fpr": 0.1787
+        },
+        "all_danger_trusted": {
+          "precision": 0.9675,
+          "recall": 0.722,
+          "f1": 0.8269,
+          "fpr": 0.0175,
+          "path_legit_fpr": 0.0572
+        }
+      },
+      "test": {
+        "all": {
+          "precision": 0.9009,
+          "recall": 0.9209,
+          "f1": 0.9108,
+          "fpr": 0.0703,
+          "path_legit_fpr": 0.2812
+        },
+        "all_trusted": {
+          "precision": 0.915,
+          "recall": 0.8753,
+          "f1": 0.8947,
+          "fpr": 0.0564,
+          "path_legit_fpr": 0.2317
+        },
+        "all_danger_trusted": {
+          "precision": 0.9637,
+          "recall": 0.7004,
+          "f1": 0.8112,
+          "fpr": 0.0183,
+          "path_legit_fpr": 0.0722
+        }
+      },
+      "op1218": {
+        "rate": 0.9233,
+        "rate_trusted": 0.9233,
+        "rate_danger_trusted": 0.84
+      },
+      "op1221": {
+        "rate": 0.9533,
+        "rate_trusted": 0.94,
+        "rate_danger_trusted": 0.8433
+      },
+      "real_dev": {
+        "rate": 0.4582,
+        "rate_kr": 0.7509,
+        "rate_trusted": 0.4582,
+        "rate_kr_trusted": 0.7509,
+        "rate_danger_trusted": 0.1548,
+        "rate_kr_danger_trusted": 0.2491
+      },
+      "real_final": {
+        "rate": 0.5307,
+        "rate_kr": 0.7826,
+        "rate_trusted": 0.5307,
+        "rate_kr_trusted": 0.7826,
+        "rate_danger_trusted": 0.2164,
+        "rate_kr_danger_trusted": 0.3545
+      }
+    },
+    "kmack0k_real_w1": {
+      "n_fit": 251258,
+      "extra_kmack": 0,
+      "real_weight": 1,
+      "params": {},
+      "val": {
+        "all": {
+          "precision": 0.896,
+          "recall": 0.8937,
+          "f1": 0.8949,
+          "fpr": 0.075,
+          "path_legit_fpr": 0.2478
+        },
+        "all_trusted": {
+          "precision": 0.9264,
+          "recall": 0.8629,
+          "f1": 0.8935,
+          "fpr": 0.0496,
+          "path_legit_fpr": 0.1502
+        },
+        "all_danger_trusted": {
+          "precision": 0.975,
+          "recall": 0.6939,
+          "f1": 0.8108,
+          "fpr": 0.0128,
+          "path_legit_fpr": 0.0301
+        }
+      },
+      "test": {
+        "all": {
+          "precision": 0.908,
+          "recall": 0.8931,
+          "f1": 0.9005,
+          "fpr": 0.0628,
+          "path_legit_fpr": 0.2245
+        },
+        "all_trusted": {
+          "precision": 0.9209,
+          "recall": 0.8508,
+          "f1": 0.8845,
+          "fpr": 0.0507,
+          "path_legit_fpr": 0.1912
+        },
+        "all_danger_trusted": {
+          "precision": 0.9674,
+          "recall": 0.6633,
+          "f1": 0.787,
+          "fpr": 0.0155,
+          "path_legit_fpr": 0.0517
+        }
+      },
+      "op1218": {
+        "rate": 0.8833,
+        "rate_trusted": 0.8833,
+        "rate_danger_trusted": 0.8267
+      },
+      "op1221": {
+        "rate": 0.89,
+        "rate_trusted": 0.8767,
+        "rate_danger_trusted": 0.82
+      },
+      "real_dev": {
+        "rate": 0.1253,
+        "rate_kr": 0.0934,
+        "rate_trusted": 0.1253,
+        "rate_kr_trusted": 0.0934,
+        "rate_danger_trusted": 0.0214,
+        "rate_kr_danger_trusted": 0.0242
+      },
+      "real_final": {
+        "rate": 0.18,
+        "rate_kr": 0.1538,
+        "rate_trusted": 0.18,
+        "rate_kr_trusted": 0.1538,
+        "rate_danger_trusted": 0.0375,
+        "rate_kr_danger_trusted": 0.0368
+      }
+    },
+    "kmack0k_real_w3": {
+      "n_fit": 251258,
+      "extra_kmack": 0,
+      "real_weight": 3,
+      "params": {},
+      "val": {
+        "all": {
+          "precision": 0.92,
+          "recall": 0.8718,
+          "f1": 0.8953,
+          "fpr": 0.0548,
+          "path_legit_fpr": 0.1484
+        },
+        "all_trusted": {
+          "precision": 0.9314,
+          "recall": 0.8437,
+          "f1": 0.8854,
+          "fpr": 0.0449,
+          "path_legit_fpr": 0.1305
+        },
+        "all_danger_trusted": {
+          "precision": 0.9771,
+          "recall": 0.683,
+          "f1": 0.804,
+          "fpr": 0.0115,
+          "path_legit_fpr": 0.0241
+        }
+      },
+      "test": {
+        "all": {
+          "precision": 0.9141,
+          "recall": 0.8657,
+          "f1": 0.8892,
+          "fpr": 0.0564,
+          "path_legit_fpr": 0.1866
+        },
+        "all_trusted": {
+          "precision": 0.9254,
+          "recall": 0.8261,
+          "f1": 0.8729,
+          "fpr": 0.0462,
+          "path_legit_fpr": 0.1631
+        },
+        "all_danger_trusted": {
+          "precision": 0.9688,
+          "recall": 0.6499,
+          "f1": 0.7779,
+          "fpr": 0.0145,
+          "path_legit_fpr": 0.0473
+        }
+      },
+      "op1218": {
+        "rate": 0.8733,
+        "rate_trusted": 0.8733,
+        "rate_danger_trusted": 0.83
+      },
+      "op1221": {
+        "rate": 0.8833,
+        "rate_trusted": 0.87,
+        "rate_danger_trusted": 0.8233
+      },
+      "real_dev": {
+        "rate": 0.0611,
+        "rate_kr": 0.0311,
+        "rate_trusted": 0.0611,
+        "rate_kr_trusted": 0.0311,
+        "rate_danger_trusted": 0.0092,
+        "rate_kr_danger_trusted": 0.0069
+      },
+      "real_final": {
+        "rate": 0.0989,
+        "rate_kr": 0.0635,
+        "rate_trusted": 0.0989,
+        "rate_kr_trusted": 0.0635,
+        "rate_danger_trusted": 0.0166,
+        "rate_kr_danger_trusted": 0.0234
+      }
+    },
+    "kmack30k_real_w1": {
+      "n_fit": 281258,
+      "extra_kmack": 30000,
+      "real_weight": 1,
+      "params": {},
+      "val": {
+        "all": {
+          "precision": 0.9394,
+          "recall": 0.8399,
+          "f1": 0.8868,
+          "fpr": 0.0392,
+          "path_legit_fpr": 0.0653
+        },
+        "all_trusted": {
+          "precision": 0.9503,
+          "recall": 0.812,
+          "f1": 0.8757,
+          "fpr": 0.0307,
+          "path_legit_fpr": 0.0549
+        },
+        "all_danger_trusted": {
+          "precision": 0.9824,
+          "recall": 0.6324,
+          "f1": 0.7695,
+          "fpr": 0.0082,
+          "path_legit_fpr": 0.0103
+        }
+      },
+      "test": {
+        "all": {
+          "precision": 0.9303,
+          "recall": 0.8324,
+          "f1": 0.8787,
+          "fpr": 0.0432,
+          "path_legit_fpr": 0.1021
+        },
+        "all_trusted": {
+          "precision": 0.9419,
+          "recall": 0.793,
+          "f1": 0.8611,
+          "fpr": 0.0339,
+          "path_legit_fpr": 0.0868
+        },
+        "all_danger_trusted": {
+          "precision": 0.9762,
+          "recall": 0.5974,
+          "f1": 0.7412,
+          "fpr": 0.0101,
+          "path_legit_fpr": 0.0219
+        }
+      },
+      "op1218": {
+        "rate": 0.8567,
+        "rate_trusted": 0.8567,
+        "rate_danger_trusted": 0.81
+      },
+      "op1221": {
+        "rate": 0.87,
+        "rate_trusted": 0.8567,
+        "rate_danger_trusted": 0.8167
+      },
+      "real_dev": {
+        "rate": 0.0764,
+        "rate_kr": 0.0554,
+        "rate_trusted": 0.0764,
+        "rate_kr_trusted": 0.0554,
+        "rate_danger_trusted": 0.0071,
+        "rate_kr_danger_trusted": 0.0069
+      },
+      "real_final": {
+        "rate": 0.0978,
+        "rate_kr": 0.087,
+        "rate_trusted": 0.0978,
+        "rate_kr_trusted": 0.087,
+        "rate_danger_trusted": 0.0229,
+        "rate_kr_danger_trusted": 0.0268
+      }
+    },
+    "kmack30k_real_w3": {
+      "n_fit": 281258,
+      "extra_kmack": 30000,
+      "real_weight": 3,
+      "params": {},
+      "val": {
+        "all": {
+          "precision": 0.9426,
+          "recall": 0.8227,
+          "f1": 0.8786,
+          "fpr": 0.0362,
+          "path_legit_fpr": 0.0492
+        },
+        "all_trusted": {
+          "precision": 0.9529,
+          "recall": 0.7959,
+          "f1": 0.8673,
+          "fpr": 0.0285,
+          "path_legit_fpr": 0.0428
+        },
+        "all_danger_trusted": {
+          "precision": 0.9829,
+          "recall": 0.641,
+          "f1": 0.776,
+          "fpr": 0.0081,
+          "path_legit_fpr": 0.0088
+        }
+      },
+      "test": {
+        "all": {
+          "precision": 0.9321,
+          "recall": 0.8098,
+          "f1": 0.8666,
+          "fpr": 0.0409,
+          "path_legit_fpr": 0.0863
+        },
+        "all_trusted": {
+          "precision": 0.9432,
+          "recall": 0.7722,
+          "f1": 0.8492,
+          "fpr": 0.0322,
+          "path_legit_fpr": 0.0739
+        },
+        "all_danger_trusted": {
+          "precision": 0.9763,
+          "recall": 0.5986,
+          "f1": 0.7422,
+          "fpr": 0.0101,
+          "path_legit_fpr": 0.0201
+        }
+      },
+      "op1218": {
+        "rate": 0.8567,
+        "rate_trusted": 0.8567,
+        "rate_danger_trusted": 0.8167
+      },
+      "op1221": {
+        "rate": 0.8733,
+        "rate_trusted": 0.86,
+        "rate_danger_trusted": 0.82
+      },
+      "real_dev": {
+        "rate": 0.0356,
+        "rate_kr": 0.0346,
+        "rate_trusted": 0.0356,
+        "rate_kr_trusted": 0.0346,
+        "rate_danger_trusted": 0.0051,
+        "rate_kr_danger_trusted": 0.0069
+      },
+      "real_final": {
+        "rate": 0.0614,
+        "rate_kr": 0.0435,
+        "rate_trusted": 0.0614,
+        "rate_kr_trusted": 0.0435,
+        "rate_danger_trusted": 0.0114,
+        "rate_kr_danger_trusted": 0.0201
+      }
+    },
+    "kmack100k_real_w1": {
+      "n_fit": 316434,
+      "extra_kmack": 100000,
+      "real_weight": 1,
+      "params": {},
+      "val": {
+        "all": {
+          "precision": 0.9458,
+          "recall": 0.8096,
+          "f1": 0.8724,
+          "fpr": 0.0336,
+          "path_legit_fpr": 0.0345
+        },
+        "all_trusted": {
+          "precision": 0.9562,
+          "recall": 0.7829,
+          "f1": 0.8609,
+          "fpr": 0.0259,
+          "path_legit_fpr": 0.0284
+        },
+        "all_danger_trusted": {
+          "precision": 0.9823,
+          "recall": 0.6255,
+          "f1": 0.7643,
+          "fpr": 0.0082,
+          "path_legit_fpr": 0.0071
+        }
+      },
+      "test": {
+        "all": {
+          "precision": 0.9378,
+          "recall": 0.7941,
+          "f1": 0.8599,
+          "fpr": 0.0366,
+          "path_legit_fpr": 0.0593
+        },
+        "all_trusted": {
+          "precision": 0.9483,
+          "recall": 0.7568,
+          "f1": 0.8418,
+          "fpr": 0.0286,
+          "path_legit_fpr": 0.0514
+        },
+        "all_danger_trusted": {
+          "precision": 0.9776,
+          "recall": 0.5821,
+          "f1": 0.7297,
+          "fpr": 0.0093,
+          "path_legit_fpr": 0.0153
+        }
+      },
+      "op1218": {
+        "rate": 0.8467,
+        "rate_trusted": 0.8467,
+        "rate_danger_trusted": 0.8
+      },
+      "op1221": {
+        "rate": 0.8733,
+        "rate_trusted": 0.86,
+        "rate_danger_trusted": 0.8133
+      },
+      "real_dev": {
+        "rate": 0.0428,
+        "rate_kr": 0.0415,
+        "rate_trusted": 0.0428,
+        "rate_kr_trusted": 0.0415,
+        "rate_danger_trusted": 0.0051,
+        "rate_kr_danger_trusted": 0.0035
+      },
+      "real_final": {
+        "rate": 0.0624,
+        "rate_kr": 0.0535,
+        "rate_trusted": 0.0624,
+        "rate_kr_trusted": 0.0535,
+        "rate_danger_trusted": 0.0177,
+        "rate_kr_danger_trusted": 0.0201
+      }
+    },
+    "kmack100k_real_w3": {
+      "n_fit": 316434,
+      "extra_kmack": 100000,
+      "real_weight": 3,
+      "params": {},
+      "val": {
+        "all": {
+          "precision": 0.9473,
+          "recall": 0.7996,
+          "f1": 0.8672,
+          "fpr": 0.0322,
+          "path_legit_fpr": 0.0311
+        },
+        "all_trusted": {
+          "precision": 0.9573,
+          "recall": 0.7743,
+          "f1": 0.8561,
+          "fpr": 0.025,
+          "path_legit_fpr": 0.0268
+        },
+        "all_danger_trusted": {
+          "precision": 0.9834,
+          "recall": 0.6241,
+          "f1": 0.7636,
+          "fpr": 0.0076,
+          "path_legit_fpr": 0.0057
+        }
+      },
+      "test": {
+        "all": {
+          "precision": 0.9398,
+          "recall": 0.7841,
+          "f1": 0.8549,
+          "fpr": 0.0348,
+          "path_legit_fpr": 0.0507
+        },
+        "all_trusted": {
+          "precision": 0.9501,
+          "recall": 0.7478,
+          "f1": 0.8369,
+          "fpr": 0.0272,
+          "path_legit_fpr": 0.0446
+        },
+        "all_danger_trusted": {
+          "precision": 0.9771,
+          "recall": 0.5811,
+          "f1": 0.7288,
+          "fpr": 0.0095,
+          "path_legit_fpr": 0.0148
+        }
+      },
+      "op1218": {
+        "rate": 0.8433,
+        "rate_trusted": 0.8433,
+        "rate_danger_trusted": 0.8033
+      },
+      "op1221": {
+        "rate": 0.8667,
+        "rate_trusted": 0.8533,
+        "rate_danger_trusted": 0.8067
+      },
+      "real_dev": {
+        "rate": 0.0224,
+        "rate_kr": 0.0242,
+        "rate_trusted": 0.0224,
+        "rate_kr_trusted": 0.0242,
+        "rate_danger_trusted": 0.002,
+        "rate_kr_danger_trusted": 0.0
+      },
+      "real_final": {
+        "rate": 0.0354,
+        "rate_kr": 0.0334,
+        "rate_trusted": 0.0354,
+        "rate_kr_trusted": 0.0334,
+        "rate_danger_trusted": 0.0114,
+        "rate_kr_danger_trusted": 0.0201
+      }
+    },
+    "kmack0k_real_w1_depth8": {
+      "n_fit": 251258,
+      "extra_kmack": 0,
+      "real_weight": 1,
+      "params": {
+        "max_depth": 8
+      },
+      "val": {
+        "all": {
+          "precision": 0.9012,
+          "recall": 0.902,
+          "f1": 0.9016,
+          "fpr": 0.0715,
+          "path_legit_fpr": 0.2498
+        },
+        "all_trusted": {
+          "precision": 0.9288,
+          "recall": 0.8709,
+          "f1": 0.8989,
+          "fpr": 0.0483,
+          "path_legit_fpr": 0.1561
+        },
+        "all_danger_trusted": {
+          "precision": 0.9744,
+          "recall": 0.7535,
+          "f1": 0.8498,
+          "fpr": 0.0143,
+          "path_legit_fpr": 0.0347
+        }
+      },
+      "test": {
+        "all": {
+          "precision": 0.9122,
+          "recall": 0.9004,
+          "f1": 0.9063,
+          "fpr": 0.0601,
+          "path_legit_fpr": 0.233
+        },
+        "all_trusted": {
+          "precision": 0.9227,
+          "recall": 0.8577,
+          "f1": 0.889,
+          "fpr": 0.0499,
+          "path_legit_fpr": 0.1997
+        },
+        "all_danger_trusted": {
+          "precision": 0.9651,
+          "recall": 0.722,
+          "f1": 0.826,
+          "fpr": 0.0181,
+          "path_legit_fpr": 0.064
+        }
+      },
+      "op1218": {
+        "rate": 0.89,
+        "rate_trusted": 0.89,
+        "rate_danger_trusted": 0.84
+      },
+      "op1221": {
+        "rate": 0.88,
+        "rate_trusted": 0.8667,
+        "rate_danger_trusted": 0.83
+      },
+      "real_dev": {
+        "rate": 0.1365,
+        "rate_kr": 0.0969,
+        "rate_trusted": 0.1365,
+        "rate_kr_trusted": 0.0969,
+        "rate_danger_trusted": 0.0316,
+        "rate_kr_danger_trusted": 0.0311
+      },
+      "real_final": {
+        "rate": 0.1915,
+        "rate_kr": 0.1572,
+        "rate_trusted": 0.1915,
+        "rate_kr_trusted": 0.1572,
+        "rate_danger_trusted": 0.0406,
+        "rate_kr_danger_trusted": 0.0368
+      }
+    },
+    "kmack30k_real_w1_depth8": {
+      "n_fit": 281258,
+      "extra_kmack": 30000,
+      "real_weight": 1,
+      "params": {
+        "max_depth": 8
+      },
+      "val": {
+        "all": {
+          "precision": 0.9318,
+          "recall": 0.8541,
+          "f1": 0.8913,
+          "fpr": 0.0452,
+          "path_legit_fpr": 0.1121
+        },
+        "all_trusted": {
+          "precision": 0.948,
+          "recall": 0.8258,
+          "f1": 0.8827,
+          "fpr": 0.0327,
+          "path_legit_fpr": 0.0746
+        },
+        "all_danger_trusted": {
+          "precision": 0.9807,
+          "recall": 0.7067,
+          "f1": 0.8214,
+          "fpr": 0.0101,
+          "path_legit_fpr": 0.012
+        }
+      },
+      "test": {
+        "all": {
+          "precision": 0.9363,
+          "recall": 0.8448,
+          "f1": 0.8882,
+          "fpr": 0.0398,
+          "path_legit_fpr": 0.1023
+        },
+        "all_trusted": {
+          "precision": 0.9447,
+          "recall": 0.8053,
+          "f1": 0.8695,
+          "fpr": 0.0327,
+          "path_legit_fpr": 0.0894
+        },
+        "all_danger_trusted": {
+          "precision": 0.9752,
+          "recall": 0.6665,
+          "f1": 0.7919,
+          "fpr": 0.0117,
+          "path_legit_fpr": 0.0235
+        }
+      },
+      "op1218": {
+        "rate": 0.8667,
+        "rate_trusted": 0.8667,
+        "rate_danger_trusted": 0.8167
+      },
+      "op1221": {
+        "rate": 0.8733,
+        "rate_trusted": 0.86,
+        "rate_danger_trusted": 0.82
+      },
+      "real_dev": {
+        "rate": 0.0754,
+        "rate_kr": 0.0623,
+        "rate_trusted": 0.0754,
+        "rate_kr_trusted": 0.0623,
+        "rate_danger_trusted": 0.0132,
+        "rate_kr_danger_trusted": 0.0138
+      },
+      "real_final": {
+        "rate": 0.1093,
+        "rate_kr": 0.107,
+        "rate_trusted": 0.1093,
+        "rate_kr_trusted": 0.107,
+        "rate_danger_trusted": 0.0229,
+        "rate_kr_danger_trusted": 0.0301
+      }
+    }
+  }
+}
