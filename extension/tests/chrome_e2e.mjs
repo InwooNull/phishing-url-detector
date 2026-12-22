@@ -1,10 +1,12 @@
 // 테스트용 Chrome 프로필을 띄워 확장 프로그램을 설치하고 동작을 확인한다 (CDP over pipe).
-// usage: node extension/tests/chrome_e2e.mjs <chrome.exe> <extension dir> <profile dir> <out dir>
+// usage: node extension/tests/chrome_e2e.mjs <chrome.exe> <extension dir> <profile dir> <out dir> [core|warning]
+// 마지막 인자로 한 부분만 돌릴 수 있다. 프로필 폴더를 다르게 주면 두 부분을 동시에 돌려도 된다.
 import { spawn } from "node:child_process";
 import { writeFileSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
+import { createServer } from "node:http";
 
-const [chromePath, extDir, profileDir, outDir] = process.argv.slice(2);
+const [chromePath, extDir, profileDir, outDir, part = "all"] = process.argv.slice(2);
 mkdirSync(outDir, { recursive: true });
 
 const chrome = spawn(chromePath, [
@@ -113,6 +115,7 @@ try {
   writeFileSync(join(outDir, "state.json"), JSON.stringify(state, null, 2));
   for (const s of state) log(JSON.stringify(s));
 
+  if (part !== "warning") {
   // 서비스 워커 강제 종료 → 새 주소로 이동했을 때 다시 깨어나서 분석하는지
   await send("Target.closeTarget", { targetId: sw.targetId }).catch((e) => log("closeTarget:", e.message));
   await sleep(1500);
@@ -130,28 +133,146 @@ try {
     const { targetInfos } = await send("Target.getTargets");
     const tab = targetInfos.find((t) => t.type === "page" && t.url.includes(match));
     if (!tab) { log("no tab for", match); continue; }
-    await send("Target.activateTarget", { targetId: tab.targetId });
-    let res = "";
-    for (let k = 0; k < 5 && res !== "ok"; k++) {
-      await sleep(1000);
-      res = await evalIn(sw.sessionId, `(async () => { const w = await chrome.windows.getLastFocused(); await chrome.windows.update(w.id, { focused: true });
-        return chrome.action.openPopup({ windowId: w.id }).then(() => 'ok', (e) => 'err: ' + e.message); })()`);
+    // 팝업 캡처가 가끔 멈춰서(창 포커스 문제) 최대 3번 다시 시도한다
+    let saved = false;
+    for (let attempt = 0; attempt < 3 && !saved; attempt++) {
+      await send("Target.activateTarget", { targetId: tab.targetId });
+      let res = "";
+      for (let k = 0; k < 5 && res !== "ok"; k++) {
+        await sleep(1000);
+        res = await evalIn(sw.sessionId, `(async () => { const w = await chrome.windows.getLastFocused(); await chrome.windows.update(w.id, { focused: true });
+          return chrome.action.openPopup({ windowId: w.id }).then(() => 'ok', (e) => 'err: ' + e.message); })()`);
+      }
+      log("openPopup", match, res, "attempt", attempt + 1);
+      await sleep(1500);
+      const { targetInfos: t2 } = await send("Target.getTargets");
+      const popup = t2.find((t) => t.url.endsWith("/popup/popup.html"));
+      if (!popup) { log("popup target not found"); continue; }
+      try {
+        const { sessionId } = await send("Target.attachToTarget", { targetId: popup.targetId, flatten: true });
+        const shot = await send("Page.captureScreenshot", { format: "png" }, sessionId);
+        writeFileSync(join(outDir, name + ".png"), Buffer.from(shot.data, "base64"));
+        log("saved", name);
+        saved = true;
+      } catch (e) {
+        log("capture failed:", e.message);
+      }
+      await send("Target.closeTarget", { targetId: popup.targetId }).catch(() => {});
+      await sleep(800);
     }
-    log("openPopup", match, res);
-    await sleep(1500);
-    const { targetInfos: t2 } = await send("Target.getTargets");
-    const popup = t2.find((t) => t.url.endsWith("/popup/popup.html"));
-    if (!popup) { log("popup target not found"); continue; }
-    const { sessionId } = await send("Target.attachToTarget", { targetId: popup.targetId, flatten: true });
-    const shot = await send("Page.captureScreenshot", { format: "png" }, sessionId);
-    writeFileSync(join(outDir, name + ".png"), Buffer.from(shot.data, "base64"));
-    log("saved", name);
-    await send("Target.closeTarget", { targetId: popup.targetId }).catch(() => {});
-    await sleep(500);
   }
+
+  }
+
+  if (part !== "core") {
+  // ---- 경고 화면 테스트 (주소는 모두 접속이 안 되는 테스트용 주소만 사용) ----
+  const WARNING_PREFIX = `chrome-extension://${extId}/warning/warning.html`;
+  const warning = { checks: {} };
+  const tabsNow = () => evalIn(sw.sessionId, `chrome.tabs.query({}).then(ts => ts.map(t => ({ id: t.id, url: t.url, pendingUrl: t.pendingUrl, title: t.title })))`);
+  const pageTarget = async (pred) => (await send("Target.getTargets")).targetInfos.find((t) => t.type === "page" && pred(t.url));
+  async function inPage(targetId, expression) {
+    const { sessionId } = await send("Target.attachToTarget", { targetId, flatten: true });
+    const r = await send("Runtime.evaluate", { expression, awaitPromise: true, returnByValue: true }, sessionId);
+    return r.result.value;
+  }
+
+  // (1) 위험 주소로 새 탭 → 경고 화면으로 바뀌어야 함, (2) 안전 주소(google)는 그대로
+  const danger1 = "https://paypal.com.secure-login.invalid/webscr?cmd=_login";
+  const all1 = await tabsNow();
+  const dTab = all1.find((t) => (t.url || "").startsWith(WARNING_PREFIX) && decodeURIComponent(t.url).includes(danger1));
+  const gTab = all1.find((t) => (t.url || "").startsWith("https://www.google.com"));
+  warning.checks.danger_new_tab_redirected = !!dTab;
+  warning.checks.safe_google_not_redirected = !!gTab && !gTab.url.startsWith(WARNING_PREFIX);
+  // 이미 열린 탭에서 이동한 경우(192.0.2.2)도 경고 화면이어야 함
+  warning.checks.danger_existing_tab_redirected = all1.some((t) => (t.url || "").startsWith(WARNING_PREFIX) && decodeURIComponent(t.url).includes("192.0.2.2"));
+  // 무한 리다이렉트가 없는지: 몇 초 뒤에도 같은 경고 화면 주소 하나뿐인지
+  await sleep(2000);
+  const all1b = await tabsNow();
+  warning.checks.no_redirect_loop = dTab ? all1b.find((t) => t.id === dTab.id).url === dTab.url : false;
+
+  // (4) 경고 화면 캡처
+  const wt = await pageTarget((u) => u.startsWith(WARNING_PREFIX) && decodeURIComponent(u).includes(danger1));
+  if (wt) {
+    await send("Target.activateTarget", { targetId: wt.targetId });
+    await sleep(1000);
+    const { sessionId } = await send("Target.attachToTarget", { targetId: wt.targetId, flatten: true });
+    const shown = await send("Runtime.evaluate", { expression: `({ host: document.getElementById('host').textContent, prob: document.getElementById('prob').textContent,
+      reasons: [...document.querySelectorAll('#reasons li')].map(li => li.textContent) })`, returnByValue: true }, sessionId);
+    warning.shown = shown.result.value;
+    const shot = await send("Page.captureScreenshot", { format: "png" }, sessionId);
+    writeFileSync(join(outDir, "warning_danger.png"), Buffer.from(shot.data, "base64"));
+    log("saved warning_danger", JSON.stringify(warning.shown));
+  }
+  // 경고 화면 탭에서도 배지는 '위험' 이어야 함
+  if (dTab) warning.checks.badge_on_warning_tab = await evalIn(sw.sessionId, `chrome.action.getBadgeText({ tabId: ${dTab.id} })`);
+
+  // (3) "위험을 알고 계속 이동" → 우회 목록에 들어가고 원래 주소로 이동
+  const danger2 = "http://192.0.2.3/login/verify-account.php";
+  await send("Target.createTarget", { url: danger2 });
+  await sleep(3000);
+  const wt2 = await pageTarget((u) => u.startsWith(WARNING_PREFIX) && decodeURIComponent(u).includes("192.0.2.3"));
+  warning.checks.proceed_target_redirected = !!wt2;
+  if (wt2) {
+    await inPage(wt2.targetId, `setTimeout(() => document.getElementById('proceed-btn').click(), 100), 1`);
+    await sleep(3000);
+    const bypass = await evalIn(sw.sessionId, `chrome.storage.session.get('bypass').then(r => r.bypass || [])`);
+    const t3 = (await tabsNow()).find((t) => (t.url || "").includes("192.0.2.3") || (t.pendingUrl || "").includes("192.0.2.3"));
+    warning.after_proceed = { bypass, tab: t3 };
+    warning.checks.proceed_added_bypass = bypass.includes("192.0.2.3");
+    // 테스트 주소는 응답이 없는 주소라 이동이 '진행 중(pendingUrl)'으로 남는다. 원래 주소로 이동을 시작했고
+    // 다시 경고 화면으로 끌려가지 않았으면 통과로 본다.
+    warning.checks.proceed_navigated_to_original = !!t3 && (t3.pendingUrl === danger2 || !(t3.url || "").startsWith(WARNING_PREFIX));
+  }
+
+  // "안전한 곳으로 돌아가기": 이미 열린 탭(about:blank 로 시작)에서 위험 주소로 이동 → 경고 → 돌아가기
+  const { targetId: backTab } = await send("Target.createTarget", { url: "about:blank" });
+  await sleep(1000);
+  const backTabId = (await tabsNow()).filter((t) => t.url === "about:blank").pop().id;
+  await evalIn(sw.sessionId, `chrome.tabs.update(${backTabId}, { url: 'http://192.0.2.4/signin/verify-account' }).then(() => 1)`);
+  await sleep(3000);
+  const beforeBack = (await tabsNow()).find((t) => t.id === backTabId);
+  warning.checks.back_test_redirected = (beforeBack.url || "").startsWith(WARNING_PREFIX);
+  await inPage(backTab, `setTimeout(() => document.getElementById('back-btn').click(), 100), 1`);
+  await sleep(2500);
+  const afterBack = (await tabsNow()).find((t) => t.id === backTabId);
+  warning.after_back = afterBack;
+  warning.checks.back_left_warning_page = !(afterBack.url || "").startsWith(WARNING_PREFIX);
+
+  // 실제로 응답하는 서버로 확인: 내 컴퓨터(127.0.0.1)에서만 도는 빈 페이지 서버. 화면은 'local test page' 한 줄뿐이다.
+  // (1) 경고 전에 접속 요청이 서버까지 가는지 센다 (2) "계속 이동"을 누르면 페이지가 정말 열리는지 본다
+  let hits = 0;
+  const server = createServer((req, res) => {
+    if (req.url.startsWith("/signin")) hits++;
+    res.setHeader("content-type", "text/html");
+    res.end("<title>local test page</title>local test page");
+  });
+  await new Promise((r) => server.listen(0, "127.0.0.1", r));
+  const localUrl = `http://127.0.0.1:${server.address().port}/signin/verify-account`;
+  const { targetId: localTab } = await send("Target.createTarget", { url: "about:blank" });
+  await sleep(1000);
+  const localTabId = (await tabsNow()).filter((t) => t.url === "about:blank").pop().id;
+  await evalIn(sw.sessionId, `chrome.tabs.update(${localTabId}, { url: '${localUrl}' }).then(() => 1)`);
+  await sleep(2500);
+  const localBefore = (await tabsNow()).find((t) => t.id === localTabId);
+  warning.checks.live_server_warned = (localBefore.url || "").startsWith(WARNING_PREFIX);
+  warning.live_server_requests_before_proceed = hits;
+  if (warning.checks.live_server_warned) {
+    await inPage(localTab, `setTimeout(() => document.getElementById('proceed-btn').click(), 100), 1`);
+    await sleep(2500);
+    const localAfter = (await tabsNow()).find((t) => t.id === localTabId);
+    warning.checks.live_server_page_opened_after_proceed = localAfter.url === localUrl && localAfter.title === "local test page";
+  }
+  server.closeAllConnections();
+  server.close();
+
+  writeFileSync(join(outDir, "warning.json"), JSON.stringify(warning, null, 2));
+  log("warning checks:", JSON.stringify(warning.checks), "requests before proceed:", hits);
+  }
+  log("DONE", part);
 } catch (e) {
   console.error("ERROR", e.message);
+  process.exitCode = 1;
 } finally {
   await send("Browser.close").catch(() => {});
-  setTimeout(() => process.exit(0), 1000);
+  setTimeout(() => process.exit(), 1000);
 }

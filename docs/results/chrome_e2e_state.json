@@ -1,12 +1,11 @@
 [
   {
-    "tabId": 175197359,
-    "url": "about:blank",
-    "pendingUrl": "http://192.0.2.2/signin/verify-account",
+    "tabId": 676555812,
+    "url": "chrome-extension://hfmjlhhfmoialelifcddkhmhdphnegkh/warning/warning.html?url=http%3A%2F%2F192.0.2.2%2Fsignin%2Fverify-account",
     "badge": "위험",
     "level": "danger",
     "status": "ok",
-    "prob": 0.9910111967801323,
+    "prob": 0.9792821473472054,
     "source": "model",
     "reasons": [
       "login·verify 같은 의심 키워드 3개",
@@ -15,64 +14,63 @@
     ]
   },
   {
-    "tabId": 175197360,
-    "url": "",
-    "pendingUrl": "http://192.0.2.1:8080/admin/login.php",
+    "tabId": 676555813,
+    "url": "chrome-extension://hfmjlhhfmoialelifcddkhmhdphnegkh/warning/warning.html?url=http%3A%2F%2F192.0.2.1%3A8080%2Fadmin%2Flogin.php",
     "badge": "위험",
     "level": "danger",
     "status": "ok",
-    "prob": 0.9982690108409763,
+    "prob": 0.9891092998687907,
     "source": "model",
     "reasons": [
       "도메인 대신 IP 주소 사용",
       "도메인에 숫자가 섞여 있음 (6개)",
-      "포트 번호를 직접 지정함"
+      "login·verify 같은 의심 키워드 1개"
     ]
   },
   {
-    "tabId": 175197361,
-    "url": "https://paypal.com.secure-login.invalid/webscr?cmd=_login",
+    "tabId": 676555814,
+    "url": "chrome-extension://hfmjlhhfmoialelifcddkhmhdphnegkh/warning/warning.html?url=https%3A%2F%2Fpaypal.com.secure-login.invalid%2Fwebscr%3Fcmd%3D_login",
     "badge": "위험",
     "level": "danger",
     "status": "ok",
-    "prob": 0.9877350129766238,
+    "prob": 0.9745332806826462,
     "source": "model",
     "reasons": [
       "login·verify 같은 의심 키워드 4개",
-      "'paypal' 이름이 있지만 공식 도메인 아님",
-      "서브도메인이 붙은 주소 (2단계)"
+      "서브도메인이 붙은 주소 (2단계)",
+      "도메인 이름이 김 (31자)"
     ]
   },
   {
-    "tabId": 175197362,
-    "url": "https://www.paypa1-secure.invalid/login/verify",
+    "tabId": 676555815,
+    "url": "chrome-extension://hfmjlhhfmoialelifcddkhmhdphnegkh/warning/warning.html?url=https%3A%2F%2Fwww.paypa1-secure.invalid%2Flogin%2Fverify",
     "badge": "위험",
     "level": "danger",
     "status": "ok",
-    "prob": 0.9979362752622462,
+    "prob": 0.9932159989920957,
     "source": "model",
     "reasons": [
-      "'paypal'와 철자가 비슷한 도메인 (타이포스쿼팅 의심)",
       "login·verify 같은 의심 키워드 3개",
-      "경로(/ 뒤 부분)가 김 (13자)"
+      "'paypal'와 철자가 비슷한 도메인 (타이포스쿼팅 의심)",
+      "흔치 않은 최상위 도메인 (.invalid)"
     ]
   },
   {
-    "tabId": 175197363,
+    "tabId": 676555816,
     "url": "https://www.google.com/",
     "badge": "OK",
     "level": "safe",
     "status": "ok",
-    "prob": 0.018479324006319048,
+    "prob": 0.018531726399513705,
     "source": "model",
     "reasons": [
       "도메인 이름이 짧음 (14자)",
-      "서브도메인 없이 단순한 주소",
-      "URL 길이가 평범함 (23자)"
+      "URL 길이가 평범함 (23자)",
+      "서브도메인 없이 단순한 주소"
     ]
   },
   {
-    "tabId": 175197364,
+    "tabId": 676555817,
     "url": "https://github.com/torvalds/linux",
     "badge": "OK",
     "level": "safe",
@@ -84,12 +82,12 @@
     ]
   },
   {
-    "tabId": 175197365,
+    "tabId": 676555818,
     "url": "https://ssu.ac.kr/",
     "badge": "OK",
     "level": "safe",
     "status": "ok",
-    "prob": 0.012732108348441488,
+    "prob": 0.012586805510472273,
     "source": "model",
     "reasons": [
       "도메인 이름이 짧음 (13자)",
@@ -98,7 +96,7 @@
     ]
   },
   {
-    "tabId": 175197366,
+    "tabId": 676555819,
     "url": "chrome://version/",
     "badge": "",
     "status": "skipped"

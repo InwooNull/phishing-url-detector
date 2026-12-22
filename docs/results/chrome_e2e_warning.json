@@ -1,0 +1,42 @@
+{
+  "checks": {
+    "danger_new_tab_redirected": true,
+    "safe_google_not_redirected": true,
+    "danger_existing_tab_redirected": true,
+    "no_redirect_loop": true,
+    "badge_on_warning_tab": "위험",
+    "proceed_target_redirected": true,
+    "proceed_added_bypass": true,
+    "proceed_navigated_to_original": true,
+    "back_test_redirected": true,
+    "back_left_warning_page": true,
+    "live_server_warned": true,
+    "live_server_page_opened_after_proceed": true
+  },
+  "shown": {
+    "host": "paypal.com.secure-login.invalid",
+    "prob": "피싱 확률 97%",
+    "reasons": [
+      "login·verify 같은 의심 키워드 4개",
+      "서브도메인이 붙은 주소 (2단계)",
+      "도메인 이름이 김 (31자)"
+    ]
+  },
+  "after_proceed": {
+    "bypass": [
+      "192.0.2.3"
+    ],
+    "tab": {
+      "id": 972977441,
+      "url": "chrome-extension://hfmjlhhfmoialelifcddkhmhdphnegkh/warning/warning.html?url=http%3A%2F%2F192.0.2.3%2Flogin%2Fverify-account.php",
+      "pendingUrl": "http://192.0.2.3/login/verify-account.php",
+      "title": "위험한 사이트일 수 있습니다"
+    }
+  },
+  "after_back": {
+    "id": 972977442,
+    "url": "about:blank",
+    "title": "about:blank"
+  },
+  "live_server_requests_before_proceed": 1
+}

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>위험한 사이트일 수 있습니다</title>
+  <link rel="stylesheet" href="warning.css">
+</head>
+<body>
+  <main id="card" data-state="loading">
+    <p class="badge">피싱 URL 탐지기</p>
+    <h1>이 사이트는 피싱 사이트일 수 있습니다</h1>
+    <p class="lead">아래 주소로 이동하던 중에 멈췄습니다. 주소가 맞는지 확인해 주세요.</p>
+
+    <div class="target">
+      <span class="label">이동하려던 주소</span>
+      <span id="host" class="host"></span>
+      <span id="url" class="url"></span>
+    </div>
+
+    <div class="verdict">
+      <span id="prob">분석 중…</span>
+      <div class="meter"><div id="meter-fill"></div></div>
+    </div>
+
+    <section id="reasons-section" hidden>
+      <h2>위험하다고 본 이유</h2>
+      <ol id="reasons"></ol>
+    </section>
+
+    <p class="tip">로그인 정보나 카드 번호를 요구하는 사이트라면 특히 조심하세요. 공식 앱이나 직접 입력한 주소로 접속하는 것이 안전합니다.</p>
+
+    <div class="actions">
+      <button id="back-btn" type="button" class="primary">안전한 곳으로 돌아가기</button>
+      <button id="proceed-btn" type="button" class="link">위험을 알고 계속 이동</button>
+    </div>
+    <p class="note">"계속 이동"을 누르면 브라우저를 닫을 때까지 이 사이트에는 경고 화면을 다시 띄우지 않습니다.</p>
+  </main>
+
+  <script type="module" src="warning.js"></script>
+</body>
+</html>

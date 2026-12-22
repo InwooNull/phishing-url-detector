@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "피싱 URL 탐지기 (ASC)",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "접속한 페이지의 URL만 분석해 피싱 위험도와 판단 근거를 보여줍니다. 모든 분석은 브라우저 안에서 이뤄집니다.",
   "permissions": ["tabs", "storage", "webNavigation"],
   "background": {
